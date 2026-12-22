@@ -12,7 +12,9 @@ class InventoryManager:
         return self._products.copy()
 
     def update_quantity(self, name, quantity):
-        
+        if name not in self._products or quantity < 0:
+            return False
+        self._products[name] = quantity
         return True
 
     def remove_product(self, name):
